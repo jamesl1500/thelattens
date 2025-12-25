@@ -1,0 +1,60 @@
+/**
+Sidebar SCSS Styles
+* 
+* This file contains styles specific to the Sidebar component.
+* It defines the appearance and layout of the sidebar used throughout the application.
+* @component
+*/
+$sidebar-background-color: #C48B7E;
+
+.sidebar-inner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 2rem 0;
+    gap: 2rem;
+
+    padding-top: 60px;
+}
+
+.top-icon {
+    flex-shrink: 0;
+}
+
+.scrolling-text-container {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 250px;
+    max-height: 250px;
+}
+
+.scrolling-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: .8rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    writing-mode: vertical-lr;
+    text-orientation: mixed;
+    white-space: nowrap;
+    animation: scroll-vertical 5s linear infinite;
+    padding: 1rem 0;
+}
+
+@keyframes scroll-vertical {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-100%);
+    }
+}

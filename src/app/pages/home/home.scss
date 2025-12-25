@@ -1,0 +1,299 @@
+/**
+ * Home Page SCSS Styles
+ * 
+ * This file contains styles specific to the Home page component.
+ * It defines the appearance and layout of the primary hero section used on the home page.
+ * @component
+ */
+
+.home-primary-hero {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #DEA193 0%, #C48B7E 100%);
+
+    .home-primary-hero-inner {
+        text-align: center;
+        padding: 50px;
+        position: relative;
+        
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .primary-text {
+            font-family: 'July01', serif;
+            font-weight: 100;
+            font-size: 18vw;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+
+            span {
+                display: block;
+            }
+        }
+
+        .secondary-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+            font-size: 1.5rem;
+            color: #ffffff;
+        }
+    }
+}
+
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.hero-image {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border: 20px solid #C48B7E;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.3;
+    }
+
+    .hero-image-container {
+        width: 100%;
+        max-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background-color: #f0f0f0;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+}
+
+.our-story {
+    background-color: #ffffff;
+    padding: 5rem 0;
+
+    h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        color: #DEA193;
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+        padding-bottom: 1.5rem;
+        
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #DEA193;
+        }
+    }
+
+    .story-content {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+    }
+
+    .story-section {
+        padding-left: 2rem;
+        border-left: 4px solid #C48B7E;
+        
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            color: #DEA193;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #555;
+        }
+    }
+}
+
+.wedding-details {
+    background-color: #FAF5F3;
+    padding: 5rem 0;
+
+    h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        color: #DEA193;
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+        padding-bottom: 1.5rem;
+        
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #DEA193;
+        }
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+
+    .detail-card {
+        text-align: center;
+        padding: 2rem;
+        border: 2px solid #C48B7E;
+        border-radius: 8px;
+        background-color: #ffffff;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(222, 161, 147, 0.1) 0%, transparent 70%);
+            transition: all 0.3s ease;
+        }
+
+        &:hover {
+            box-shadow: 0 4px 20px rgba(222, 161, 147, 0.3);
+            transform: translateY(-4px);
+            
+            &::before {
+                top: -30%;
+                right: -30%;
+            }
+        }
+
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            color: #DEA193;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .detail-time {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.125rem;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-location {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: #777;
+        }
+    }
+}
+
+.photo-grid {
+    background-color: #ffffff;
+    padding: 5rem 0;
+    padding-bottom: 0px;
+
+    h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        color: #DEA193;
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+        padding-bottom: 1.5rem;
+        
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #DEA193;
+        }
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        //gap: 1.5rem;
+    }
+
+    .photo-item {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 1 / 1;
+        background-color: #e0e0e0;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(222, 161, 147, 0.4);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        &:hover {
+            &::after {
+                opacity: 1;
+            }
+            
+            img {
+                transform: scale(1.05);
+            }
+        }
+    }
+}

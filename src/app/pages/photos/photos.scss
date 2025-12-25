@@ -1,0 +1,119 @@
+/**
+ * Photos Page SCSS Styles
+ * 
+ * This file contains styles specific to the Photos page component.
+ * It defines the appearance and layout of the photo gallery.
+ * @component
+ */
+
+.photos-hero {
+    width: 100%;
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #DEA193 0%, #C48B7E 100%);
+    position: relative;
+
+    .photos-hero-inner {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #ffffff;
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+    }
+}
+
+.section-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.photo-gallery {
+    background-color: #ffffff;
+    min-height: 100vh;
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+        aspect-ratio: 1 / 1;
+        background-color: #e0e0e0;
+        cursor: pointer;
+        border: 3px solid transparent;
+        transition: all 0.3s ease;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(222, 161, 147, 0.3) 0%, rgba(196, 139, 126, 0.3) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        &:hover {
+            border-color: #C48B7E;
+            box-shadow: 0 8px 30px rgba(222, 161, 147, 0.4);
+            transform: translateY(-4px);
+
+            &::after {
+                opacity: 1;
+            }
+
+            img {
+                transform: scale(1.1);
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .photos-hero-inner h1 {
+        font-size: 2.5rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .photos-hero-inner h1 {
+        font-size: 2rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}

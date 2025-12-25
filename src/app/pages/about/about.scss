@@ -1,0 +1,331 @@
+/**
+ * About Page SCSS Styles
+ * 
+ * This file contains styles specific to the About page component.
+ * It defines the appearance and layout of the about page sections.
+ * @component
+ */
+
+.about-hero {
+    width: 100%;
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #DEA193 0%, #C48B7E 100%);
+    position: relative;
+
+    .about-hero-inner {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #ffffff;
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+    }
+}
+
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+}
+
+.couple-intro {
+    background-color: #ffffff;
+
+    .couple-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 3rem;
+    }
+
+    .person-card {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+
+        .person-image {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 3px solid #C48B7E;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.3s ease;
+            }
+
+            &:hover img {
+                transform: scale(1.05);
+            }
+        }
+
+        .person-info {
+            h2 {
+                font-family: 'Playfair Display', serif;
+                font-size: 2.5rem;
+                color: #DEA193;
+                margin-bottom: 0.5rem;
+            }
+
+            h3 {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 1.25rem;
+                color: #C48B7E;
+                font-weight: 500;
+                margin-bottom: 1.5rem;
+            }
+
+            p {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 1.125rem;
+                line-height: 1.8;
+                color: #555;
+                margin-bottom: 2rem;
+            }
+
+            .interests {
+                border-left: 4px solid #C48B7E;
+                padding-left: 1.5rem;
+
+                h4 {
+                    font-family: 'Montserrat', sans-serif;
+                    font-size: 1.125rem;
+                    color: #DEA193;
+                    margin-bottom: 1rem;
+                    font-weight: 600;
+                }
+
+                ul {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+
+                    li {
+                        font-family: 'Montserrat', sans-serif;
+                        font-size: 1rem;
+                        color: #666;
+                        margin-bottom: 0.5rem;
+                        position: relative;
+                        padding-left: 1.5rem;
+
+                        &::before {
+                            content: '♥';
+                            position: absolute;
+                            left: 0;
+                            color: #DEA193;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.relationship-timeline {
+    background-color: #FAF5F3;
+
+    h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        color: #DEA193;
+        text-align: center;
+        margin-bottom: 4rem;
+        position: relative;
+        padding-bottom: 1.5rem;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #DEA193;
+        }
+    }
+
+    .timeline {
+        position: relative;
+        padding-left: 2rem;
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #C48B7E;
+        }
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 3rem;
+        padding-left: 2rem;
+
+        .timeline-marker {
+            position: absolute;
+            left: -0.5rem;
+            top: 0.5rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background-color: #C48B7E;
+            border: 3px solid #FAF5F3;
+
+            &.highlight {
+                width: 1.5rem;
+                height: 1.5rem;
+                left: -0.75rem;
+                background-color: #DEA193;
+                box-shadow: 0 0 0 4px rgba(222, 161, 147, 0.2);
+            }
+        }
+
+        .timeline-content {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid #C48B7E;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+            &:hover {
+                transform: translateX(8px);
+                box-shadow: 0 4px 20px rgba(222, 161, 147, 0.2);
+            }
+
+            &.highlight {
+                border-left-color: #DEA193;
+                background: linear-gradient(135deg, #ffffff 0%, #FAF5F3 100%);
+            }
+
+            h3 {
+                font-family: 'Playfair Display', serif;
+                font-size: 1.75rem;
+                color: #DEA193;
+                margin-bottom: 0.5rem;
+            }
+
+            .timeline-date {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 0.9rem;
+                color: #C48B7E;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                margin-bottom: 1rem;
+            }
+
+            p:not(.timeline-date) {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 1.125rem;
+                line-height: 1.8;
+                color: #555;
+                margin: 0;
+            }
+        }
+    }
+}
+
+.shared-values {
+    background-color: #ffffff;
+
+    h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        color: #DEA193;
+        text-align: center;
+        margin-bottom: 4rem;
+        position: relative;
+        padding-bottom: 1.5rem;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #DEA193;
+        }
+    }
+
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+
+    .value-card {
+        text-align: center;
+        padding: 2.5rem 2rem;
+        background-color: #FAF5F3;
+        border-radius: 8px;
+        border: 2px solid #C48B7E;
+        transition: all 0.3s ease;
+
+        &:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(222, 161, 147, 0.3);
+            border-color: #DEA193;
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            color: #DEA193;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #666;
+            margin: 0;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .about-hero-inner h1 {
+        font-size: 2.5rem;
+    }
+
+    .couple-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline {
+        padding-left: 1.5rem;
+    }
+
+    .timeline-item {
+        padding-left: 1.5rem;
+    }
+}

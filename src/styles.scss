@@ -1,0 +1,70 @@
+/**
+* Global Styles
+* 
+* This file contains the global styles for the application.
+* It sets up basic styles and resets for consistent appearance across browsers.
+* 
+* @style
+*/
+
+// Montserrat Variable Font
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/assets/fonts/Montserrat/Montserrat-VariableFont_wght.ttf') format('truetype-variations');
+  font-weight: 100 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+// July01 font
+@font-face {
+  font-family: 'July01';
+  src: url('/assets/fonts/july01/regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+// Playfair_Display font
+@font-face {
+  font-family: 'Playfair_Display';
+  src: url('/assets/fonts/Playfair_Display/PlayfairDisplay-VariableFont_wght.ttf') format('truetype-variations');
+  font-weight: 100 900;
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+
+    scroll-behavior: smooth;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  background-color: #FAF5F3;
+  color: #333;
+  overflow-x: hidden;
+}
+
+.website{
+
+    .sidebar-container {
+        position: fixed;
+        width: 60px;
+        height: 100vh;
+        top: 0px;
+        left: 0px;
+        background-color: #C48B7E;
+        border-right: 1px solid rgba(222, 161, 147, 0.5);
+    }
+
+    .website-inner{
+        margin-left: 60px;
+    }
+}
